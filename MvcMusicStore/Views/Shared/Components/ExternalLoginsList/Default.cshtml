@@ -1,0 +1,29 @@
+
+@model ICollection<Microsoft.AspNetCore.Authentication.AuthenticationScheme>
+
+<h3>Use another service to log in.</h3>
+
+@if (Model.Count == 0)
+{
+    <div>
+        <p>
+            There are no external authentication services configured. See <a href="http://go.microsoft.com/fwlink/?LinkId=252803">this article</a>
+            for details on setting up this ASP.NET application to support logging in via external services.
+        </p>
+    </div>
+}
+else
+{
+    using (Html.BeginForm("ExternalLogin", "Account", new { ReturnUrl = ViewBag.ReturnUrl }))
+    {
+        @Html.AntiForgeryToken()
+        <div id="socialLoginList">
+            <p>
+                @foreach (Microsoft.AspNetCore.Authentication.AuthenticationScheme p in Model)
+                {
+<button type="submit" name="provider" value="@p.Name" title="Log in using your @p.DisplayName account">@p.DisplayName</button>
+                }
+            </p>
+        </div>
+    }
+}

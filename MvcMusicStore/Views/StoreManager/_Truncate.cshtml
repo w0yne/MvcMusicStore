@@ -1,0 +1,15 @@
+
+@model Tuple<string, int>
+@{
+    var input = Model.Item1;
+    var length = Model.Item2;
+    
+    if (input.Length <= length)
+    {
+        @input
+    }
+    else
+    {
+        @input.Substring(0, length)<text>...</text>
+    }
+}
